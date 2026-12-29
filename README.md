@@ -1,38 +1,34 @@
-# -GRRRMONDAYS
-/***************************
-* Автор: Полудинцев Никита *
-* Вариант: 8               *
-* Название: Лаб №1         *
-***************************/
+# Лабораторная работа №1. Тепловой поток через стенку
 
-#include <iostream>
-#include <cmath>
+Автор: Полудинцев Никита, ПИ-261  
+Вариант: 8
 
-using namespace std;
+## Задание
+Вычислить тепловые потоки через плоскую, цилиндрическую и шаровую металлическую стенку.
 
-int main() {
+## Ввод
+Теплопроводность, внутренний и наружный радиусы (см), температуры внутренней и наружной сторон (°C), площадь (м²) и длина (м).
 
-    const double pi = 3.14159265358979;
-    
-    double lya, firstRad, secondRad, firstTemp, secondTemp, square, lenght, firstQ, secondQ, thirdQ;
-    
-    firstRad = 25.2 / 100.0;
-    secondRad = 29.3 / 100.0;
-    firstTemp = 264.0;
-    secondTemp = 43.0;
+## Запуск в Visual Studio
+Создайте консольный проект C++, добавьте файл `Lab01.cpp` в исходные файлы и удалите заглушку main из шаблона. Выберите стандарт C++17 и запустите Ctrl+F5.
 
-    cout << "Lya:"; cin >> lya;
-    
-    cout << "Square:"; cin >> square;
+Либо в Developer Command Prompt из каталога с файлом:
+```bat
+cl /EHsc /std:c++17 /utf-8 /W4 /WX Lab01.cpp
+```
 
-    cout << "Lenght:"; cin >> lenght;
+## Проверка
+Входные данные:
+```text
+59.034 25.2 29.3
+264 43 0.53 1
+```
 
-    firstQ = ((lya * square) / (secondRad - firstRad)) * (firstTemp - secondTemp);
+Результат:
+```text
+Q1 (W): 168650.059024
+Q2 (W): 543795.608965
+Q3 (W): 295249.148022
+```
 
-    secondQ = ((2 * pi * lya * lenght) / log(secondRad / firstRad)) * (firstTemp - secondTemp);
-
-    thirdQ = ((4 * pi * lya) / ((1.0 / firstRad) - (1.0 / secondRad))) * (firstTemp - secondTemp);
-
-    cout << "Q1 = " << firstQ << ", Q2 = " << secondQ << ", Q3 = " << thirdQ << endl;
-    
-}
+Результаты отличаются от указанных в сборнике менее чем на 0,02 Вт; вычисления выполняются в double без промежуточного округления.
